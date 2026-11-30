@@ -6,7 +6,7 @@ Pulls 10-K financial data for a peer group of companies from the SEC
 EDGAR API, computes standard financial ratios, and scores each
 company-year for anomaly risk using a DIF-inspired z-score model
 (see add_risk_scores below). Run this to rebuild peer_group.csv, then
-run `streamlit run dashboard.py` to view the results.
+push the data to the live dashboard (see README) to view the results.
 """
 
 from datetime import date

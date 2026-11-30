@@ -27,11 +27,15 @@ real filings, not a toy dataset.
    It then scores every company-year against its peer group for that year
    (see below) and saves everything to `peer_group.csv`.
 
-2. **`dashboard.py`** is a Streamlit app that reads `peer_group.csv` and
-   shows:
+2. The **[live dashboard](https://claude.ai/code/artifact/848678f6-f367-498c-8f64-c95d44c7bce9)**
+   is a standalone web page that shows:
    - A ratio table and trend charts for a selected company
    - A risk leaderboard ranking every company-year by anomaly score,
      flagging the highest-risk company each year
+
+   It fetches its data fresh on every load rather than shipping a fixed
+   snapshot. To push a new snapshot after rerunning `main.py`, re-upload
+   `peer_group.csv`'s data as the dashboard's data asset.
 
 ## The risk score (DIF-inspired)
 
@@ -65,10 +69,12 @@ just means "worth a closer look."
 ## Running it
 
 ```bash
-pip install -r requirements.txt   # or: pip install requests pandas streamlit altair
+pip install -r requirements.txt   # or: pip install requests pandas
 python main.py                    # pulls fresh EDGAR data, rebuilds peer_group.csv
-streamlit run dashboard.py        # opens the dashboard in your browser
 ```
+
+Then open the [live dashboard](https://claude.ai/code/artifact/848678f6-f367-498c-8f64-c95d44c7bce9)
+to see the results.
 
 ## Screenshot
 
