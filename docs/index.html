@@ -8,33 +8,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-  /* One committed visual world (bright, hand-bordered, candy-colored) rather
-     than a light/dark pair -- matches the single-theme site this is modeled
-     on. Colors are still painted explicitly so the page holds on any host. */
+  /* Dark, neon-on-black single visual world. No body border -- the page
+     bleeds edge to edge; thin glowing borders replace the old thick
+     candy-outset ones, since glow (not embossing) is what reads as neon. */
   :root{
-    --paper:    #FFF6E5;
-    --card:     #FFFFFF;
-    --ink:      #3B1055;
-    --ink-soft: #6B4A7E;
-    --pink:     #FF2E88;
-    --pink-soft:rgba(255,46,136,0.14);
-    --orange:   #FF6B1A;
-    --yellow:   #FFC700;
-    --violet:   #8B4FD6;
-    --flag:     #D6362A;
-    --flag-bg:  rgba(214,54,42,0.13);
-    --track:    rgba(255,46,136,0.14);
+    --bg:        #0A0612;
+    --card:      #14101F;
+    --card-2:    #1B1430;
+    --ink:       #F3EEFF;
+    --ink-soft:  #9F93BE;
+    --pink:      #FF2E9E;
+    --pink-soft: rgba(255,46,158,0.14);
+    --cyan:      #0E9CB0;
+    --green:     #5F9E1F;
+    --violet:    #C77DFF;
+    --flag:      #C98300;
+    --flag-bg:   rgba(201,131,0,0.16);
+    --track:     rgba(255,46,158,0.16);
+    --glow-pink: 0 0 10px rgba(255,46,158,.55), 0 0 26px rgba(255,46,158,.22);
+    --glow-cyan: 0 0 10px rgba(14,156,176,.55), 0 0 26px rgba(14,156,176,.22);
   }
 
   *{ box-sizing: border-box; }
   body{
     margin: 0;
-    background: var(--paper);
+    background: var(--bg);
     color: var(--ink);
     font-family: 'Nunito', Georgia, serif;
     min-height: 100vh;
-    border: 15px double var(--pink);
-    border-radius: 16px;
   }
   .page{ max-width: 1120px; margin: 0 auto; padding: 32px 28px 60px; }
 
@@ -46,12 +47,12 @@
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ink);
+    color: var(--pink);
     background: var(--card);
-    border: 3px solid var(--pink);
+    border: 1.5px solid var(--pink);
     border-radius: 999px;
     padding: 6px 14px;
-    box-shadow: 0 4px 0 var(--yellow);
+    box-shadow: var(--glow-pink);
     margin-bottom: 16px;
   }
   h1{
@@ -61,8 +62,8 @@
     line-height: 1.08;
     margin: 0 0 10px;
     text-wrap: balance;
-    color: var(--ink);
-    text-shadow: 3px 3px 0 var(--pink), 6px 6px 0 rgba(255,199,0,0.8);
+    color: var(--pink);
+    text-shadow: 0 0 14px rgba(255,46,158,.65), 0 0 34px rgba(14,156,176,.35);
   }
   .lede{
     font-size: 15.5px;
@@ -81,7 +82,7 @@
     text-align: right;
     max-width: 220px;
     line-height: 1.6;
-    border: 2px dashed var(--orange);
+    border: 1.5px dashed var(--cyan);
     border-radius: 12px;
     padding: 8px 12px;
   }
@@ -92,16 +93,16 @@
     color: var(--ink-soft);
     margin-bottom: 4px;
   }
-  .freshness.live{ color: var(--pink); }
+  .freshness.live{ color: var(--pink); text-shadow: 0 0 8px rgba(255,46,158,.6); }
 
   .tabs{
     display:flex;
     gap: 4px;
     flex-wrap: wrap;
     background: var(--card);
-    border: 4px solid var(--pink);
+    border: 1.5px solid var(--pink);
     border-radius: 40px;
-    box-shadow: 0 6px 0 var(--yellow);
+    box-shadow: var(--glow-pink);
     padding: 8px 10px;
     margin-bottom: 20px;
   }
@@ -109,7 +110,7 @@
     font-family: 'Nunito', Georgia, serif;
     font-size: 13.5px;
     font-weight: 800;
-    color: var(--ink);
+    color: var(--ink-soft);
     background: none;
     border: none;
     padding: 9px 16px;
@@ -117,13 +118,12 @@
     position: relative;
     border-radius: 999px;
   }
-  .tab:hover{ background: var(--pink-soft); }
-  .tab:focus-visible{ outline: 3px solid var(--violet); outline-offset: 1px; }
+  .tab:hover{ background: var(--pink-soft); color: var(--ink); }
+  .tab:focus-visible{ outline: 2px solid var(--violet); outline-offset: 1px; }
   .tab[aria-selected="true"]{
-    color: #fff;
+    color: var(--bg);
     background: var(--pink);
-    border: 3px outset var(--yellow);
-    padding: 7px 14px;
+    box-shadow: var(--glow-pink);
   }
   .tab .ticker{ opacity: 0.7; margin-left: 2px; }
 
@@ -135,7 +135,7 @@
   }
   .stat-tile{
     background: var(--card);
-    border: 3px solid var(--pink);
+    border: 1.5px solid var(--cyan);
     border-radius: 12px;
     padding: 16px 14px 14px;
     display:flex;
@@ -149,7 +149,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--orange);
+    color: var(--cyan);
   }
   .stat-value{
     font-family: 'Fredoka', Georgia, serif;
@@ -169,19 +169,19 @@
   .rank-chip{
     font-size: 13px;
     font-weight: 800;
-    color: var(--ink);
+    color: var(--ink-soft);
     background: var(--card);
-    border: 3px solid var(--orange);
+    border: 1.5px solid var(--cyan);
     border-radius: 999px;
     padding: 8px 16px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 3px 0 var(--yellow);
+    box-shadow: var(--glow-cyan);
     margin-bottom: 24px;
   }
   .rank-chip b{ color: var(--pink); font-size: 14px; }
-  .rank-chip .dot{ width:7px; height:7px; border-radius:50%; background: var(--pink); }
+  .rank-chip .dot{ width:7px; height:7px; border-radius:50%; background: var(--pink); box-shadow: 0 0 6px var(--pink); }
 
   .chart-row{
     display:grid;
@@ -191,7 +191,7 @@
   }
   .chart-card{
     background: var(--card);
-    border: 4px double var(--orange);
+    border: 1.5px solid var(--cyan);
     border-radius: 16px;
     padding: 16px 18px 10px;
   }
@@ -201,11 +201,12 @@
     font-weight: 600;
     font-size: 15px;
     margin: 0 0 8px;
-    color: var(--ink);
-    background: var(--yellow);
-    border: 4px outset var(--orange);
+    color: var(--cyan);
+    background: var(--card-2);
+    border: 1.5px solid var(--cyan);
     border-radius: 10px;
     padding: 5px 12px;
+    text-shadow: 0 0 10px rgba(14,156,176,.6);
   }
   .chart-sub{ font-size: 12px; font-weight: 700; color: var(--ink-soft); margin: 0 0 8px; }
   .legend{ display:flex; gap: 14px; margin-bottom: 4px; flex-wrap: wrap; }
@@ -214,7 +215,7 @@
 
   .chart-wrap{ position: relative; overflow-x: auto; }
   svg.chart{ width: 100%; height: auto; display:block; overflow: visible; }
-  .gridline{ stroke: rgba(255,46,136,0.14); stroke-width: 1; }
+  .gridline{ stroke: rgba(159,147,190,0.16); stroke-width: 1; }
   .baseline{ stroke: var(--ink-soft); stroke-width: 1; }
   .series-line{ fill:none; stroke-width: 2.5; }
   .series-dot{ stroke: var(--card); stroke-width: 2; }
@@ -224,28 +225,28 @@
   .tooltip{
     position: absolute;
     pointer-events: none;
-    background: var(--card);
+    background: var(--card-2);
     color: var(--ink);
     font-size: 12px;
     font-weight: 700;
     line-height: 1.5;
-    border-left: 6px solid var(--pink);
+    border-left: 3px solid var(--pink);
     border-radius: 0 8px 8px 0;
     padding: 8px 12px;
-    box-shadow: 0 8px 20px rgba(59,16,85,0.25);
+    box-shadow: var(--glow-pink);
     opacity: 0;
     transition: opacity 0.1s ease;
     z-index: 5;
     white-space: nowrap;
   }
   .tooltip.visible{ opacity: 1; }
-  .tooltip .t-year{ color: var(--orange); font-weight: 800; opacity: 1; margin-bottom: 3px; }
+  .tooltip .t-year{ color: var(--cyan); font-weight: 800; opacity: 1; margin-bottom: 3px; }
   .tooltip .t-row{ display:flex; align-items:center; gap: 6px; }
   .tooltip .t-swatch{ width: 7px; height:7px; border-radius: 2px; flex-shrink:0; }
 
   .leaderboard{
     background: var(--card);
-    border: 4px double var(--orange);
+    border: 1.5px solid var(--cyan);
     border-radius: 16px;
     padding: 20px 20px 10px;
   }
@@ -255,11 +256,12 @@
     font-weight: 600;
     font-size: 19px;
     margin: 0 0 8px;
-    color: var(--ink);
-    background: rgba(255,107,26,0.2);
-    border: 5px outset var(--orange);
+    color: var(--pink);
+    background: var(--card-2);
+    border: 1.5px solid var(--pink);
     border-radius: 12px;
     padding: 8px 16px;
+    text-shadow: 0 0 10px rgba(255,46,158,.6);
   }
   .leaderboard .chart-sub{ margin-bottom: 14px; }
   .table-scroll{ overflow-x: auto; }
@@ -270,40 +272,42 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--ink);
-    background: var(--yellow);
+    color: var(--cyan);
+    background: var(--card-2);
     padding: 7px 10px;
-    border: 3px outset var(--orange);
+    border-top: 1.5px solid var(--cyan);
+    border-bottom: 1.5px solid var(--cyan);
     white-space: nowrap;
   }
-  th:first-child{ border-radius: 10px 0 0 10px; }
-  th:last-child{ border-radius: 0 10px 10px 0; }
+  th:first-child{ border-left: 1.5px solid var(--cyan); border-radius: 10px 0 0 10px; }
+  th:last-child{ border-right: 1.5px solid var(--cyan); border-radius: 0 10px 10px 0; }
   td{
     padding: 8px 10px;
-    background: #FFFBF3;
-    border-top: 2px solid var(--pink);
-    border-bottom: 2px solid var(--pink);
+    background: var(--card-2);
+    border-top: 1px solid rgba(255,46,158,0.35);
+    border-bottom: 1px solid rgba(255,46,158,0.35);
     font-variant-numeric: tabular-nums;
     font-weight: 700;
     color: var(--ink);
     white-space: nowrap;
   }
-  td:first-child{ border-left: 2px solid var(--pink); border-radius: 10px 0 0 10px; }
-  td:last-child{ border-right: 2px solid var(--pink); border-radius: 0 10px 10px 0; }
-  tr.year-start td{ border-top: 2px solid var(--pink); }
+  td:first-child{ border-left: 1px solid rgba(255,46,158,0.35); border-radius: 10px 0 0 10px; }
+  td:last-child{ border-right: 1px solid rgba(255,46,158,0.35); border-radius: 0 10px 10px 0; }
+  tr.year-start td{ border-top: 1.5px solid var(--pink); }
   td.company-cell{ font-weight: 800; }
   .ticker-tag{ font-weight: 700; color: var(--ink-soft); font-size: 11px; margin-left: 4px; }
   .score-bar-wrap{ display:flex; align-items:center; gap: 8px; }
   .score-bar-track{ width: 90px; height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
-  .score-bar-fill{ height: 100%; background: var(--pink); border-radius: 999px; transform-origin: left; }
+  .score-bar-fill{ height: 100%; background: var(--pink); border-radius: 999px; transform-origin: left; box-shadow: 0 0 8px var(--pink); }
   .flag-chip{
     display:inline-flex; align-items:center; gap:5px;
     font-size: 11px; font-weight: 800;
     color: var(--flag);
     background: var(--flag-bg);
-    border: 2px ridge var(--yellow);
+    border: 1.5px solid var(--flag);
     border-radius: 999px;
     padding: 3px 10px;
+    text-shadow: 0 0 8px rgba(201,131,0,.6);
   }
 
   footer{
@@ -313,7 +317,7 @@
     color: var(--ink-soft);
     line-height: 1.6;
     max-width: 68ch;
-    border: 4px dotted var(--pink);
+    border: 1.5px dotted var(--ink-soft);
     border-radius: 16px;
     padding: 14px 18px;
   }
@@ -430,7 +434,7 @@ const COMPANIES = [
 function themeColors(){
   const cs = getComputedStyle(document.documentElement);
   const get = name => cs.getPropertyValue(name).trim();
-  return { accent: get("--pink"), accent2: get("--orange"), accent3: get("--violet"), flag: get("--flag") };
+  return { accent: get("--pink"), accent2: get("--cyan"), accent3: get("--green"), flag: get("--flag") };
 }
 
 function rowsFor(company){
