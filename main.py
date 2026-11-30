@@ -171,6 +171,16 @@ def add_risk_scores(ledger):
     ledger["risk_score"] = sum(
         weight * ledger[f"z_{col}"].abs() for col, weight in RISK_WEIGHTS.items()
     )
+
+    # A z-score is only meaningful against a full peer group. Some years have
+    # fewer companies -- either a company's first pulled year (no prior-year
+    # revenue to compute growth from) or a company's most recent fiscal year
+    # not yet filed (calendar-year filers lag Sept/June/Jan filers by months).
+    # Ranking 3 companies against each other isn't the same comparison as
+    # ranking 6, so years short of the full group don't get a score at all.
+    coverage = ledger.groupby("fiscal_year")["risk_score"].transform("count")
+    ledger.loc[coverage < len(COMPANIES), "risk_score"] = float("nan")
+
     ledger["risk_rank"] = ledger.groupby("fiscal_year")["risk_score"].rank(ascending=False)
     return ledger
 
