@@ -27,15 +27,17 @@ real filings, not a toy dataset.
    It then scores every company-year against its peer group for that year
    (see below) and saves everything to `peer_group.csv`.
 
-2. The **[live dashboard](https://claude.ai/code/artifact/848678f6-f367-498c-8f64-c95d44c7bce9)**
-   is a standalone web page that shows:
+2. The **[live dashboard](https://deyo101.github.io/financial-anomaly-analysis/)**
+   (`docs/index.html`, hosted on GitHub Pages) is a standalone web page that
+   shows:
    - A ratio table and trend charts for a selected company
    - A risk leaderboard ranking every company-year by anomaly score,
      flagging the highest-risk company each year
 
-   It fetches its data fresh on every load rather than shipping a fixed
-   snapshot. To push a new snapshot after rerunning `main.py`, re-upload
-   `peer_group.csv`'s data as the dashboard's data asset.
+   It fetches `docs/data.json` fresh on every load rather than shipping a
+   fixed snapshot, so refreshing the dashboard is just: rerun `main.py`
+   (which regenerates `docs/data.json` alongside `peer_group.csv`), commit,
+   push.
 
 ## The risk score (DIF-inspired)
 
@@ -70,11 +72,12 @@ just means "worth a closer look."
 
 ```bash
 pip install -r requirements.txt   # or: pip install requests pandas
-python main.py                    # pulls fresh EDGAR data, rebuilds peer_group.csv
+python main.py                    # pulls fresh EDGAR data, rebuilds peer_group.csv and docs/data.json
 ```
 
-Then open the [live dashboard](https://claude.ai/code/artifact/848678f6-f367-498c-8f64-c95d44c7bce9)
-to see the results.
+Then open the [live dashboard](https://deyo101.github.io/financial-anomaly-analysis/)
+to see the results, or open `docs/index.html` directly to view a local copy
+(it falls back to a bundled snapshot when not served over http).
 
 ## Screenshot
 

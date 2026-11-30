@@ -9,6 +9,8 @@ company-year for anomaly risk using a DIF-inspired z-score model
 push the data to the live dashboard (see README) to view the results.
 """
 
+import json
+import math
 from datetime import date
 
 import pandas as pd
@@ -173,6 +175,23 @@ def add_risk_scores(ledger):
     return ledger
 
 
+DASHBOARD_COLUMNS = [
+    "company", "fiscal_year", "fiscal_year_end", "revenue", "net_income",
+    "net_profit_margin", "return_on_assets", "return_on_equity",
+    "debt_to_equity", "current_ratio", "revenue_growth", "risk_score", "risk_rank",
+]
+
+
+def write_dashboard_data(ledger, path="docs/data.json"):
+    records = ledger[DASHBOARD_COLUMNS].to_dict("records")
+    for record in records:
+        for key, value in record.items():
+            if isinstance(value, float) and math.isnan(value):
+                record[key] = None
+    with open(path, "w") as f:
+        json.dump(records, f, separators=(",", ":"))
+
+
 if __name__ == "__main__":
     peer_frames = [build_company_frame(name, cik) for name, cik in COMPANIES.items()]
     ledger = pd.concat(peer_frames, ignore_index=True)
@@ -183,3 +202,4 @@ if __name__ == "__main__":
         ["company", "fiscal_year", "risk_score", "risk_rank"]
     ])
     ledger.to_csv("peer_group.csv", index=False)
+    write_dashboard_data(ledger)
