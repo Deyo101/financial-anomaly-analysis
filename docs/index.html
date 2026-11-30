@@ -523,9 +523,13 @@ function buildLineChart(svgId, rows, series, opts){
   const plotW = W - padL - padR, plotH = H - padT - padB;
 
   const allVals = series.flatMap(s => rows.map(r => r[s.key]));
-  let min = Math.min(0, ...allVals), max = Math.max(...allVals);
-  const span = (max - min) || 1;
-  min -= span * 0.08; max += span * 0.08;
+  const rawMin = Math.min(0, ...allVals);
+  let max = Math.max(...allVals);
+  const span = (max - rawMin) || 1;
+  // Only pad below zero when there's an actual negative value to show --
+  // otherwise the axis dips below 0 for no reason, implying data that isn't there.
+  let min = rawMin < 0 ? rawMin - span * 0.08 : 0;
+  max += span * 0.08;
 
   const x = i => padL + (i / (rows.length - 1)) * plotW;
   const y = v => padT + plotH - ((v - min) / (max - min)) * plotH;
