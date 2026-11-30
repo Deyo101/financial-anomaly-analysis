@@ -34,7 +34,8 @@ real filings, not a toy dataset.
    shows:
    - A ratio table and trend charts for a selected company
    - A risk leaderboard ranking every company-year by anomaly score,
-     flagging the highest-risk company each year
+     flagging any company-year whose score clears a fixed threshold
+     (not just whoever ranked #1 that year)
 
    It fetches `docs/data.json` fresh on every load rather than shipping a
    fixed snapshot, so refreshing the dashboard is just: rerun `main.py`

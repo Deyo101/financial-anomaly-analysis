@@ -616,6 +616,12 @@ function renderCharts(){
   buildLineChart("chartB", rows, seriesB, { yFmt: v => v.toFixed(1) + "x" });
 }
 
+// A flag is an absolute call ("this company-year looks anomalous"), not a
+// relative one ("whoever scored highest this year") -- rank always has a
+// #1 even when every score is low and unremarkable, and two companies that
+// are nearly tied shouldn't have only one of them flagged.
+const HIGH_RISK_THRESHOLD = 1.0;
+
 function renderLeaderboard(){
   const years = [...new Set(LEDGER_DATA.map(r => r.fiscal_year))].sort((a, b) => b - a);
   const maxScore = Math.max(...LEDGER_DATA.filter(r => r.risk_score != null).map(r => r.risk_score));
@@ -637,7 +643,7 @@ function renderLeaderboard(){
           </div>
         </td>
         <td>#${r.risk_rank}</td>
-        <td>${r.risk_rank === 1 ? `<span class="flag-chip">&#9888; Highest risk</span>` : ""}</td>
+        <td>${r.risk_score > HIGH_RISK_THRESHOLD ? `<span class="flag-chip">&#9888; High risk</span>` : ""}</td>
       </tr>`;
     });
   });
