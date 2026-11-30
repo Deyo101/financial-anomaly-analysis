@@ -1,5 +1,7 @@
 # Automated Financial Analysis Tool
 
+LIVE DEMO: https://deyo101.github.io/financial-anomaly-analysis/
+
 A Python tool that pulls 10-K financial data straight from the SEC's EDGAR
 API, computes standard financial ratios across a peer group of companies,
 and scores each company-year for anomaly risk using a model inspired by the
