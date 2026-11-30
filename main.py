@@ -22,6 +22,15 @@ HEADERS = {
 
 APPLE_CIK = "0000320193"
 
+# Companies report on staggered fiscal calendars, so whatever window we pull,
+# its first year always lacks a prior year to compute revenue growth from,
+# and its last year is missing for whichever filers haven't reported yet --
+# those two edge years never get a usable risk score (see add_risk_scores).
+# Pulling more than the 5 years we actually need lets those edge years land
+# further back in history we don't care much about, instead of eating into
+# the handful of recent years we actually want ranked.
+YEARS_OF_HISTORY = 8
+
 # Large-cap tech peer group, used so each company's ratios can later be
 # compared against a group norm instead of judged in isolation.
 COMPANIES = {
@@ -66,7 +75,7 @@ def get_annual_values(facts, tag, taxonomy="us-gaap", unit="USD"):
     for entry in sorted(annual, key=lambda e: e["filed"]):
         by_end_date[entry["end"]] = entry["val"]
 
-    return dict(sorted(by_end_date.items())[-5:])
+    return dict(sorted(by_end_date.items())[-YEARS_OF_HISTORY:])
 
 
 def get_revenue_series(facts):
@@ -79,7 +88,7 @@ def get_revenue_series(facts):
             combined.update(get_annual_values(facts, tag))
         except KeyError:
             continue
-    return dict(sorted(combined.items())[-5:])
+    return dict(sorted(combined.items())[-YEARS_OF_HISTORY:])
 
 
 def get_instant_values(facts, tag, taxonomy="us-gaap", unit="USD"):
@@ -92,7 +101,7 @@ def get_instant_values(facts, tag, taxonomy="us-gaap", unit="USD"):
     for entry in sorted(annual, key=lambda e: e["filed"]):
         by_end_date[entry["end"]] = entry["val"]
 
-    return dict(sorted(by_end_date.items())[-5:])
+    return dict(sorted(by_end_date.items())[-YEARS_OF_HISTORY:])
 
 
 def get_liabilities_series(facts):
@@ -120,7 +129,7 @@ def build_company_frame(name, cik):
         "current_liabilities": pd.Series(get_instant_values(facts, "LiabilitiesCurrent")),
     })
     frame.index.name = "fiscal_year_end"
-    frame = frame.sort_index().tail(5)
+    frame = frame.sort_index().tail(YEARS_OF_HISTORY)
     frame.insert(0, "company", name)
     return frame.reset_index()
 

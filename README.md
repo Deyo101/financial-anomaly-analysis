@@ -21,7 +21,7 @@ real filings, not a toy dataset.
 1. **`main.py`** pulls company and financial-statement data from two EDGAR
    endpoints (`submissions` and `companyfacts`) for a peer group of
    large-cap tech companies (Apple, Microsoft, Alphabet, Amazon, Meta,
-   Nvidia), computes five years of:
+   Nvidia), computes up to 8 years (per company) of:
    - Net Profit Margin, Return on Assets, Return on Equity
    - Debt-to-Equity, Current Ratio
    - Year-over-year Revenue Growth
@@ -94,3 +94,8 @@ _Add a screenshot of the dashboard here._
   Microsoft: June, Nvidia: Jan, ...), so "same year" across companies is
   an approximation based on calendar year of fiscal year-end, not a
   perfect lineup.
+- A fiscal year only gets ranked if all 6 companies have a valid score
+  that year -- a z-score against a partial peer group isn't a meaningful
+  comparison. In practice this excludes the earliest 2-3 years of
+  whatever window is pulled (no prior year to compute revenue growth
+  from) and the most recent year once any filer hasn't yet reported.
